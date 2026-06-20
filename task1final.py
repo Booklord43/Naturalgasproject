@@ -60,15 +60,7 @@ def estimate_price(date):
     date_number=date.toordinal()
     price=combined_interp_model(date_number)
                
-    print( float(price))
-        
-    
-estimating=input("Enter date (YYYY-MM-DD)")
-try:
-    estimate_price(estimating)
-
-except ValueError as e:
-    print(e)
+    return( float(price))
 
 def plot_graph():
     plt.figure(figsize=(12,6))
@@ -79,4 +71,13 @@ def plot_graph():
     plt.title("Natural Gas prices including forecast")
     plt.grid(True)
     plt.show()
-plot_graph()
+# Everything below is only for testing
+if __name__ == "__main__": 
+    estimating=input("Enter date (YYYY-MM-DD)")
+    try:
+        print(estimate_price(estimating))
+        plot_graph()
+    except ValueError as e:
+        print(e)
+
+
